@@ -69,14 +69,14 @@ curl -I https://euphonious-torte-2ce678.netlify.app/lost/station-404
 curl -I https://euphonious-torte-2ce678.netlify.app/forecast/
 ~~~
 
-Expected document statuses, in order: **200, 404, 404, 200**. These are expectations, **not a claim that the live host has been verified**. In Chrome/Edge, open **DevTools → Network → Doc**, hard-reload both broken URLs, and confirm the document status reads **404**, not 200 or 302.
+Expected document statuses, in order: **200, 404, 404, 200**. **Live HTTP 404 confirmed on 30 November 2026:** the team checked Microsoft Edge **DevTools → Network → Doc** and provided screenshots showing `/forcast` with document status **404**, and `/lost/station-404` with document status **404**. Both displayed the custom game. In the nested-route screenshot, the game's CSS, JS, SVGs and cinematic WebP were also shown loading with **200** responses. This is direct visual evidence of the two mandatory missing-route checks; homepage/real-route status, full device accessibility, and the final submitted deployment still require their own checks. Recheck if the site is redeployed.
 
 Also open a broken URL in a *fresh tab without browser history* and verify that **Back to Earth** reaches `/`.
 
 ### Final judge checklist
 
 - [ ] The published homepage and all real routes load.
-- [ ] A shallow and a nested missing route both display the haunted game with an actual document HTTP **404**.
+- [x] A shallow and a nested missing route both display the haunted game with an actual document HTTP **404** (verified in Edge Network screenshots on 30 Nov 2026).
 - [ ] Assets load with no console errors; test on desktop and a ~360px phone.
 - [ ] Mouse, touch, keyboard, focus indicators, and the untimed Ghost Breaker alternative work.
 - [ ] Sound does not autoplay; mute works; reduced-motion users are not forced to watch moving effects.
