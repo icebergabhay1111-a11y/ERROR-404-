@@ -1,6 +1,13 @@
-# Station 40.4 FM — The Dead Air Receiver (V15)
+# Station 40.4 FM — The Dead Air Receiver (V16)
 
-An original, single-scroll 404 horror-puzzle experience for the haX.baby 404 Hackathon. Artwork is locally served and original, including AI-generated entrance artwork disclosed below. No framework, analytics, external fonts or downloaded audio. The only optional sound is browser-generated footsteps, **muted by default**.
+An original, single-scroll 404 horror-puzzle experience for the haX.baby 404 Hackathon. Artwork is locally served and original, including AI-generated entrance artwork disclosed below. No framework, analytics, external fonts or downloaded audio. Optional sounds are locally generated footsteps and occasional spectral “hoo” calls, **muted by default**.
+
+## What's new in V16 — roaming ghosts only
+
+- Added **three drifting original SVG ghost figures** to a non-interactive fixed overlay across the full website (home, custom 404, and all four real routes). On mobile the layer uses two smaller spirits. The ghosts travel through the viewport while the user scrolls, without intercepting clicks, keyboard navigation, or gameplay.
+- Added **occasional soft “hoo” ghost calls** to the existing Web Audio atmosphere. They are generated locally in the browser with oscillators and filtered noise—no copyrighted audio files. Footsteps remain. Both sounds stay **off until a visitor explicitly clicks the existing Enable footsteps + ghosts button**; Mute immediately stops the engine.
+- `prefers-reduced-motion` stops wandering animations and leaves only one faint stationary ghost. The page uses no extra network/CDN assets and the originals remain unchanged.
+- All previous puzzles, cinema artwork, source structure, game logic, escape links, and HTTP 404 routing are preserved. Always recheck the live status and mobile controls after deployment.
 
 ## What's new in V15 — final graphics-only entrance polish
 
@@ -16,7 +23,7 @@ An original, single-scroll 404 horror-puzzle experience for the haX.baby 404 Hac
 - **The reactive watcher:** after repeated incorrect answers, a brief silent ghost message appears and the apparition grows more visible. Completing any of the three tape puzzles makes its face disappear briefly from the haunted computers. The reaction is nonblocking, keyboard-independent, reduced-motion-safe, and does not interfere with the visible escape links. It also reacts to missed Ghost Breaker catches and the secret transmission.
 - **A message physically hidden behind the Ghost Breaker bricks:** each of the 18 cursed bricks covers part of an original sentence. As bricks are broken the letters become visible in their former positions; an accessible text readout fills in the fragments. Clear all 18 to reveal **THE STATION NEVER WENT SILENT.** The untimed accessible alternative reveals the same message. This is a story payoff, not a gate to leaving the site.
 
-Audio is unchanged: only optional, browser-generated footsteps, off by default. All code and artwork are original. No new external dependencies or remote assets.
+Audio in V16 is opt-in footsteps plus original ghost calls, off by default. All code and artwork are original. No new external dependencies or remote assets.
 
 ## What's new in V13
 
@@ -62,7 +69,9 @@ assets/game.js                 # Three main puzzles, URL suggestions and narrati
 assets/ghost-breaker.js        # Original ghost brick-breaker + secret message
 assets/progression.js          # Three tape indicators and restored monitors
 assets/antenna.js              # Optional original aerial mini-game
-assets/atmosphere.js           # Site-wide cursor lantern and optional footsteps
+assets/atmosphere.js           # Site-wide cursor lantern and optional footsteps + ghost calls
+assets/roaming-ghosts.js        # Site-wide decorative drifting ghosts
+assets/roaming-ghost.svg        # Original compact ghost artwork
 assets/cinematic-control-room.webp # Original AI-generated cinematic entrance art (NEW V15)
 assets/haunted-consoles.svg    # Original haunted artwork, fallback
 assets/the-watcher.svg        # Original silent watcher illustration
@@ -128,7 +137,7 @@ Expect **200, 404, 404, 200**. Also open the two broken URLs in Chrome/Edge → 
 - Both invented shallow and nested URLs show the *same* game but return HTTP 404.
 - Assets (including `ghost-breaker.js`) return HTTP 200, no console errors.
 - 320/360px phone widths; mouse, touch and keyboard; no horizontal overflow.
-- Sound off by default, one-footsteps-only toggle, no startling autoplay.
+- Sound off by default, one opt-in toggle for footsteps and soft ghost calls, no startling autoplay.
 - `prefers-reduced-motion`; canvas controls and untimed alternative; screen-reader labels and announcements.
 - Missing URL suggestion and always-visible exit links; no-JavaScript directory remains accessible.
 - Clear 18 blocks (or solve the alternate clue) plus all three tape puzzles to unlock the final message. A dial sweep alone still earns no tape.
