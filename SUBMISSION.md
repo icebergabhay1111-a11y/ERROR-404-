@@ -12,7 +12,14 @@ Prepared from the repository for the [haX.baby 404 Hackathon](https://hax.baby/h
 - **Team name/members:** _Fill in exactly as registered with haX.baby._
 - **Optional 60-second walkthrough:** _Add link only if you recorded one._
 
-**Do not claim HTTP 404 has been verified until you check the deployed URLs in DevTools or with `curl -I`.**
+**Live verification (30 November 2026): PASS for both tested broken document routes.** In Microsoft Edge DevTools → Network, team-provided screenshots show the following on the Netlify host:
+
+| Missing URL path | Response type | HTTP status | Page rendered |
+| --- | --- | --- | --- |
+| `/forcast` | document | **404** | Custom Dead Air Receiver |
+| `/lost/station-404` | document | **404** | Custom Dead Air Receiver |
+
+The nested-route screenshot also shows locally hosted CSS, JS, SVG and WebP responses with status **200**. These screenshots verify the **missing-route status gate**; they do not by themselves certify other checks, including mobile/keyboard behavior, or the official submission. If the site is redeployed, verify again.
 
 ## Short project story (for the form)
 
@@ -43,7 +50,7 @@ _The team should confirm that this accurately describes work completed inside th
 ## Pre-submit check (mandatory)
 
 - [ ] Confirm `/` and the real station pages return **200**.
-- [ ] Confirm both the shallow and nested broken URL display the game and return **HTTP 404** for the **document**.
+- [x] Confirm both shallow and nested broken URLs display the game and return **HTTP 404** for the **document** (Edge Network screenshots, 30 Nov 2026).
 - [ ] Confirm the home/back exits work from a fresh browser tab.
 - [ ] Confirm phone, keyboard, reduced-motion, mute, and accessibility alternatives are usable.
 - [ ] Ensure the public repo's code and documentation match the **deployed** version.
