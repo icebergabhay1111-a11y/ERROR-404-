@@ -162,3 +162,48 @@ html.haunt-witness-visible .haunt-witness{opacity:.17}
 .breaker-secret.is-decoded{border-color:#96e8bb;background:linear-gradient(90deg,#163c2b,#1a2b2a);box-shadow:0 0 25px #7dffad1b}
 @media(max-width:600px){.ghost-reaction{left:12px;right:12px;bottom:12px;font-size:.78rem}.breaker-secret{padding:11px}.breaker-secret-text{letter-spacing:.015em}}
 @media(prefers-reduced-motion:reduce){.ghost-reaction{transition:none;transform:none}.console-scene .watcher-apparition{transition:none}}
+
+/* V15 — cinematic opening. Presentation only; all gameplay scripts stay untouched.
+   Still image is generated original art and optimized for 2× desktop displays. */
+.hero{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(26px,3.6vw,60px);min-height:min(850px,calc(100svh - 64px));padding-top:clamp(55px,6vw,88px);padding-bottom:clamp(52px,6vw,90px)}
+.hero:before{background:radial-gradient(ellipse 58% 70% at 74% 48%,rgba(123,26,42,.23),transparent 78%),radial-gradient(ellipse 36% 55% at 48% 51%,rgba(2,67,68,.12),transparent 82%)}
+.hero-copy{position:relative;max-width:620px}
+.hero-copy:before{content:"";position:absolute;inset:-40px -24px -30px -22px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 49% at 7% 51%,rgba(92,25,35,.17),transparent 100%)}
+.hero .error-line{border-left:2px solid #e9635e;padding:3px 0 3px 12px;max-width:530px}
+.hero h1{font-size:clamp(3.1rem,5.8vw,5.9rem);text-wrap:balance;text-shadow:0 10px 40px rgba(0,0,0,.48)}
+.hero h1 em{text-shadow:0 0 35px rgba(229,52,59,.24)}
+.hero .button{box-shadow:0 0 0 1px rgba(255,225,198,.35),0 10px 28px rgba(118,35,35,.24)}
+.hero-briefing{box-shadow:inset 0 0 22px rgba(126,35,42,.08)}
+.console-scene{margin:0;aspect-ratio:1.52;min-width:0;position:relative;overflow:hidden;border:1px solid #99716b;box-shadow:0 0 0 5px #211519,0 24px 85px rgba(0,0,0,.68),0 0 64px rgba(202,41,48,.18),inset 0 0 75px #090608;transform:translateZ(0)}
+.console-scene>picture{display:block;position:absolute;inset:0}
+.console-scene>picture>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:contrast(1.08) saturate(.98) brightness(.83)}
+.console-scene:after{z-index:2;background:linear-gradient(0deg,rgba(5,5,10,.80) 0%,transparent 29%,transparent 70%,rgba(5,5,10,.32) 100%),linear-gradient(90deg,rgba(2,8,13,.12),transparent 48%,rgba(102,0,14,.17)),repeating-linear-gradient(0deg,transparent 0 4px,rgba(0,0,0,.17) 5px 6px)}
+.console-scene:before{content:"";position:absolute;pointer-events:none;inset:10px;z-index:4;border:1px solid rgba(242,173,139,.20);clip-path:polygon(0 0,18% 0,18% 2px,2px 2px,2px 18%,0 18%,0 0,100% 0,100% 18%,calc(100% - 2px) 18%,calc(100% - 2px) 2px,82% 2px,82% 0,100% 0,100% 100%,82% 100%,82% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 82%,100% 82%,100% 100%,0 100%,0 82%,2px 82%,2px calc(100% - 2px),18% calc(100% - 2px),18% 100%,0 100%)}
+.cinema-hud{position:absolute;z-index:5;top:18px;left:18px;display:flex;gap:12px;align-items:center;pointer-events:none;font:700 .65rem/1.45 ui-monospace,Consolas,monospace;letter-spacing:.13em;color:#fbe8dc;text-shadow:0 2px 12px #000}
+.cinema-rec{color:#ff8d80;border:1px solid rgba(233,91,88,.58);background:rgba(39,9,15,.77);padding:4px 8px;letter-spacing:.2em}
+.cinema-light-bleed{position:absolute;pointer-events:none;inset:0;z-index:1;background:radial-gradient(ellipse 36% 30% at 52% 51%,rgba(241,56,55,.16),transparent 100%),radial-gradient(ellipse 35% 44% at 12% 15%,rgba(114,211,205,.10),transparent 90%);animation:cinema-breathe 9s ease-in-out infinite alternate}
+@keyframes cinema-breathe{0%{opacity:.42}100%{opacity:.89}}
+.console-scene .watcher-apparition{z-index:3;left:27%;top:7%;height:81%;width:46%;opacity:.13;mix-blend-mode:screen}
+.console-scene.specter-aware .watcher-apparition{opacity:.39}
+.console-scene .watcher-shadow{z-index:2}
+.console-scene .scene-ghost-scan{z-index:2}
+.console-scene .ghost-wisp,.console-scene .ghost-eyes{z-index:3;opacity:.17}
+.console-scene .scene-indicators{z-index:6;top:15px;right:15px;box-shadow:0 3px 18px rgba(0,0,0,.35)}
+.console-scene figcaption{z-index:5;position:absolute;left:0;bottom:0;width:100%;padding:28px 17px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:linear-gradient(0deg,rgba(10,5,8,.9),transparent);color:#f3dbcb;text-shadow:0 1px 8px black;font:.68rem/1.45 ui-monospace,Consolas,monospace;letter-spacing:.12em}
+.console-scene .haunt-caution{font-size:.59rem;margin:0;background:rgba(38,10,18,.76);padding:4px 7px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;min-height:0;gap:32px}.hero-copy{max-width:840px}.console-scene{aspect-ratio:16/9;max-width:840px;width:100%}}
+@media(max-width:600px){.hero{padding-top:35px;gap:24px;padding-bottom:52px}.hero h1{font-size:clamp(2.8rem,13vw,4rem)}.console-scene{aspect-ratio:1.45}.cinema-hud{top:10px;left:11px;font-size:.48rem;gap:6px}.cinema-rec{padding:2px 5px}.console-scene .scene-indicators{top:9px;right:9px}.console-scene figcaption{font-size:.54rem;padding:20px 10px 10px}.console-scene .haunt-caution{font-size:.48rem}}
+@media(prefers-reduced-motion:reduce){.cinema-light-bleed{animation:none;opacity:.55}.console-scene,.hero .button{transition:none!important}}
+/* Contain ornamental camera sweeps within the viewport, including tablet widths. */
+html,body{overflow-x:clip}
+/* On small screens the control-room artwork also becomes the opening's scenery,
+   without moving the mandatory error explanation or requiring a second page. */
+@media(max-width:600px){
+ .hero{isolation:isolate}
+ .hero:before{inset:-24px -16px auto;height:460px;background:linear-gradient(180deg,rgba(8,7,11,.38) 0%,rgba(8,7,11,.58) 35%,rgba(11,10,14,.91) 74%,#0b0a0e 100%),url('/assets/cinematic-control-room.webp') center top / cover no-repeat}
+ .hero-copy:before{display:none}
+}
+@media(max-width:600px){
+ .hero:before{height:510px;background:linear-gradient(180deg,rgba(8,7,11,.18) 0%,rgba(8,7,11,.40) 33%,rgba(11,10,14,.80) 73%,#0b0a0e 100%),url('/assets/cinematic-control-room.webp') 52% top / cover no-repeat}
+ .hero-copy>.mono,.hero .error-line,.hero h1,.hero-lead{text-shadow:0 2px 18px #09080eee,0 1px 5px #09080e}
+}

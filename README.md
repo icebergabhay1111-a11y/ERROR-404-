@@ -1,6 +1,13 @@
-# Station 40.4 FM — The Dead Air Receiver (V14)
+# Station 40.4 FM — The Dead Air Receiver (V15)
 
-An original, single-scroll 404 horror-puzzle experience for the haX.baby 404 Hackathon. All artwork is local and original. No framework, analytics, external fonts or downloaded audio. The only optional sound is browser-generated footsteps, **muted by default**.
+An original, single-scroll 404 horror-puzzle experience for the haX.baby 404 Hackathon. Artwork is locally served and original, including AI-generated entrance artwork disclosed below. No framework, analytics, external fonts or downloaded audio. The only optional sound is browser-generated footsteps, **muted by default**.
+
+## What's new in V15 — final graphics-only entrance polish
+
+- Replaced the first-screen illustration with original **AI-generated cinematic control-room artwork**, optimized into a locally served WebP image. The existing original SVG remains as a fallback. No game logic, puzzle answers, gameplay rewards, 404 routing, navigation links or audio settings changed.
+- Added subtle recording-camera framing, restrained atmospheric light, improved image grading, a stronger first-screen CTA and responsive treatment. All decorative effects respect reduced motion and never cover navigation or controls.
+- Artwork uses generative AI (OpenAI image generation). **Disclose this accurately** in the hackathon submission. No art from other contestants or reference websites was copied.
+- As with prior builds, test live HTTP response status on the final host after deployment. The script and asset code remain those from V14.
 
 ## What's new in V14
 
@@ -56,7 +63,8 @@ assets/ghost-breaker.js        # Original ghost brick-breaker + secret message
 assets/progression.js          # Three tape indicators and restored monitors
 assets/antenna.js              # Optional original aerial mini-game
 assets/atmosphere.js           # Site-wide cursor lantern and optional footsteps
-assets/haunted-consoles.svg    # Original haunted artwork
+assets/cinematic-control-room.webp # Original AI-generated cinematic entrance art (NEW V15)
+assets/haunted-consoles.svg    # Original haunted artwork, fallback
 assets/the-watcher.svg        # Original silent watcher illustration
 assets/haunt-effects.js       # Silent environmental reveals and scroll accents
 assets/ghost-reactions.js     # Reactive watcher and tape/secret events (NEW)
@@ -85,6 +93,19 @@ node tests/smoke.mjs
 python tests/v14_browser.py   # requires Python Playwright + local Chromium
 python tests/breaker_physics.py
 ```
+
+## Deploy to Cloudflare Pages (the current host) or Netlify; verify HTTP 404
+
+**Cloudflare Pages:** publish the project root (the folder that directly contains `index.html` and `404.html`) as a static site. Keep the existing Pages project and deploy a new version so the public URL stays the same. The custom root `404.html` is the missing-URL response; do not add a catch-all SPA rewrite that returns 200. Verify on the live domain:
+
+```bash
+curl -I https://paper-crane-pvt.pages.dev/
+curl -I https://paper-crane-pvt.pages.dev/forcast
+curl -I https://paper-crane-pvt.pages.dev/lost/ghost/station
+curl -I https://paper-crane-pvt.pages.dev/assets/cinematic-control-room.webp
+```
+
+Expected document statuses: **200, 404, 404**; the new WebP asset should return **200**, with `Content-Type: image/webp`. Your Cloudflare Pages deployment settings, domain and output folder must be checked after publishing. The locally tested server does not prove the deployed response status. In the browser's DevTools → Network → Doc filter, reload both invented URLs and inspect the *document* status.
 
 ## Deploy to Netlify and test mandatory HTTP 404
 
@@ -121,6 +142,6 @@ Browser layout and interaction checks run locally; **live Netlify status, real p
 
 ## Honest AI and asset disclosure (edit to reflect your team)
 
-> ChatGPT assisted with concept brainstorming, implementation of the HTML/CSS/JavaScript games, original canvas artwork, accessibility considerations, automated tests and README drafts. Our team proposed the ghost-head/lava-paddle game and guided the theme and visual changes. Our team supplied a description of a brick-breaker mechanic and this reference URL: `https://404errorpagewithgames.netlify.app/`. We did not copy that site's code or assets. All drawn game assets are original CSS/SVG/Canvas; no downloaded audio is included. [Add any other AI tools or third-party assets actually used.]
+> ChatGPT assisted with concept brainstorming, implementation of the HTML/CSS/JavaScript games, original canvas artwork, accessibility considerations, automated tests and README drafts. Our team proposed the ghost-head/lava-paddle game and guided the theme and visual changes. Our team supplied a description of a brick-breaker mechanic and this reference URL: `https://404errorpagewithgames.netlify.app/`. We did not copy that site's code or assets. An original entrance artwork was generated with OpenAI image generation and optimized locally; other drawn game assets are original CSS/SVG/Canvas; no downloaded audio is included. [Add any other AI tools or third-party assets actually used.]
 
 All submitted code and designs should be created during the official build window. Keep Git commit history and disclosure truthful. The hackathon's final deadline is **30 November 2026, 17:17 IST**.
