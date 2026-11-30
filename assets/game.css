@@ -218,3 +218,34 @@ html,body{overflow-x:clip}
 @media(max-width:650px){.roaming-ghost{width:79px;height:105px;opacity:.27}.roaming-ghost-2{opacity:.20}.roaming-ghost-3{display:none}}
 @media(prefers-reduced-motion:reduce){.roaming-ghost{transition:none!important;will-change:auto;opacity:.12}.roaming-ghost-sprite{animation:none!important}.roaming-ghost-2,.roaming-ghost-3{display:none}}
 @media print{.roaming-ghost-layer{display:none}}
+
+/* V17: living control-room displays. Decorative motion is precisely mapped onto
+   the photographed CRT glass, not the surrounding hardware or puzzle controls. */
+.monitor-motion-layer{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;contain:layout paint}
+.monitor-motion-artboard{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.monitor-screen{position:absolute;display:block;overflow:hidden;isolation:isolate;opacity:.78;filter:blur(.55px);mix-blend-mode:screen;
+ background:repeating-linear-gradient(0deg,rgba(255,69,72,.06) 0 1px,transparent 2px 11px);animation:crt-misalignment 9.5s steps(1,end) infinite}
+.monitor-screen::before{content:"";position:absolute;inset:-110% -8%;opacity:.88;
+ background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(255,73,79,.20) 7px 9px,transparent 10px 17px),
+ repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,99,91,.18) 40px 43px,transparent 44px 67px);
+ animation:crt-roll 6.6s linear infinite;}
+.monitor-screen::after{content:"";position:absolute;inset:-30% -6%;opacity:.5;
+ background:linear-gradient(180deg,transparent 27%,rgba(255,97,84,.38) 29%,rgba(255,97,84,.08) 31%,transparent 35%),
+ repeating-linear-gradient(0deg,transparent 0 56px,rgba(255,140,135,.21) 57px 58px,transparent 59px 91px);
+ animation:crt-tear 10s linear infinite;}
+/* Positions are relative to the original 1200x675 artwork and remain correct on
+   mobile because monitor-motion.js duplicates background-size:cover geometry. */
+.monitor-left{left:26.2%;top:31.8%;width:13.1%;height:21.6%;border-radius:12% 10% 8% 11%;clip-path:polygon(2% 0,96% 4%,100% 98%,0 98%)}
+.monitor-center{left:43.85%;top:28.5%;width:18.15%;height:24.5%;border-radius:11% 10% 6% 8%;clip-path:polygon(2% 0,93% 1%,100% 98%,0 97%);opacity:.56}
+.monitor-right{left:66.1%;top:37%;width:12%;height:17%;border-radius:10% 12% 8% 9%;clip-path:polygon(1% 0,98% 8%,100% 100%,0 97%)}
+.monitor-center::before{opacity:.48}
+.monitor-center::after{opacity:.35}
+.monitor-radar{position:absolute;left:29.9%;top:64.5%;width:9.4%;height:10.35%;border-radius:7% 13% 8% 12%;opacity:.92;
+ mix-blend-mode:screen;transform:rotate(-2deg);filter:drop-shadow(0 0 4px rgba(75,255,153,.35));}
+@keyframes crt-roll{from{transform:translateY(-6%)}to{transform:translateY(46%) }}
+@keyframes crt-tear{from{transform:translateY(-30%)}to{transform:translateY(28%)}}
+@keyframes crt-misalignment{0%,63%,65%,100%{transform:translate(0,0)}64%{transform:translate(1.8px,-.7px)}66%{transform:translate(-1.2px,.3px)}}
+@media(prefers-reduced-motion:reduce){.monitor-screen,.monitor-screen::before,.monitor-screen::after{animation:none!important;filter:none;opacity:.5}.monitor-radar{filter:none}}
+@media print{.monitor-motion-layer{display:none}}
+
+.console-scene.monitor-idle .monitor-screen,.console-scene.monitor-idle .monitor-screen::before,.console-scene.monitor-idle .monitor-screen::after{animation-play-state:paused}

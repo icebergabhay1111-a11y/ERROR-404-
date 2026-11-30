@@ -1,6 +1,10 @@
-# Station 40.4 FM — The Dead Air Receiver (V16)
+# Station 40.4 FM — The Dead Air Receiver (V17)
 
 An original, single-scroll 404 horror-puzzle experience for the haX.baby 404 Hackathon. Artwork is locally served and original, including AI-generated entrance artwork disclosed below. No framework, analytics, external fonts or downloaded audio. Optional sounds are locally generated footsteps and occasional spectral “hoo” calls, **muted by default**.
+
+## V17 — living CRT monitor patch (visual only)
+
+The three red CRT screens now show animated rolling interference and very subtle synchronization jitter, while the small green oscilloscope displays an animated waveform. The original cinematic artwork, ghost face, roaming ghosts, controls, stories, puzzle logic, sound design and page routes are unchanged. This new code is isolated in `assets/monitor-motion.js` and an appended CSS section. Movement pauses when offscreen or in the background and becomes static with `prefers-reduced-motion`. No new audio or external requests.
 
 ## What's new in V16 — roaming ghosts only
 
@@ -66,6 +70,7 @@ about/index.html               # Valid route
 contact/index.html             # Valid route
 assets/game.css                # Layout, spotlight and horror artwork styling
 assets/game.js                 # Three main puzzles, URL suggestions and narrative
+assets/monitor-motion.js       # Living CRT interference and oscilloscope (V17)
 assets/ghost-breaker.js        # Original ghost brick-breaker + secret message
 assets/progression.js          # Three tape indicators and restored monitors
 assets/antenna.js              # Optional original aerial mini-game
@@ -83,6 +88,7 @@ dev-server.mjs                 # Local server with real HTTP 404 semantics
 tests/smoke.mjs                # GET + HEAD HTTP regression tests
 tests/v14_browser.py           # Reactive ghost, secret phrase, playthrough and layout checks
 tests/breaker_physics.py       # Simulated full physics victory
+tests/v17_monitors.py          # CRT alignment, reduced-motion and puzzle checks
 ```
 
 ## Run locally
