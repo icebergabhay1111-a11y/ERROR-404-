@@ -1,5 +1,126 @@
-# The Dead Air Receiver
+# Station 40.4 FM — The Dead Air Receiver (V14)
 
-Haunted 404 puzzle experience for the haX.baby hackathon.
+An original, single-scroll 404 horror-puzzle experience for the haX.baby 404 Hackathon. All artwork is local and original. No framework, analytics, external fonts or downloaded audio. The only optional sound is browser-generated footsteps, **muted by default**.
 
-The full V14 source and deployment instructions are being added in the next commit.
+## What's new in V14
+
+**Two small originality upgrades (no gameplay removed):**
+
+- **The reactive watcher:** after repeated incorrect answers, a brief silent ghost message appears and the apparition grows more visible. Completing any of the three tape puzzles makes its face disappear briefly from the haunted computers. The reaction is nonblocking, keyboard-independent, reduced-motion-safe, and does not interfere with the visible escape links. It also reacts to missed Ghost Breaker catches and the secret transmission.
+- **A message physically hidden behind the Ghost Breaker bricks:** each of the 18 cursed bricks covers part of an original sentence. As bricks are broken the letters become visible in their former positions; an accessible text readout fills in the fragments. Clear all 18 to reveal **THE STATION NEVER WENT SILENT.** The untimed accessible alternative reveals the same message. This is a story payoff, not a gate to leaving the site.
+
+Audio is unchanged: only optional, browser-generated footsteps, off by default. All code and artwork are original. No new external dependencies or remote assets.
+
+## What's new in V13
+
+Original silent horror polish: a pale watcher appears among the haunted computers, with an optional cursor-reveal effect; puzzle sections gain subtle spectral shadows as visitors scroll; one brief quiet apparition may appear on desktop after scrolling. All these effects are decorative, never block controls, don't autoplay sound, and are suppressed or static under reduced-motion settings. The only sound remains opt-in footsteps. We attempted to inspect `https://dhuri404.onrender.com/` but the site was inaccessible from our web checker, so no specific effect, code, or asset from that site was copied.
+
+## V12 gameplay retained
+
+The section previously called **“Three reels. One truth.”** has been replaced with **Ghost Breaker**, a playable final challenge inspired by the *general* brick-breaker genre. We did **not** copy source code, music, artwork or assets from the reference link.
+
+The player guides a **molten lava paddle**, bouncing a **floating ghost head** into 18 original haunted blocks. Clearing the blocks unlocks the **last seal**. The operator's final broadcast requires both **the three original tapes** and this seal. For screen-reader users, or anyone who prefers not to play a timed action game, there's a **short untimed alternative puzzle** inside the Ghost Breaker section. Neither option is needed to leave the error page.
+
+### Entire experience remains on one scroll
+
+1. Haunted computer-room opening with cursor lantern, optional footsteps and visible recovery links.
+2. **The Dead Frequency** — find and lock the signal, then match pulse coils (Tape 01).
+3. **The Storm Log** — restore the tide/bell/lighthouse chronology (Tape 02).
+4. **The Last Relay** — repair the path from Coast to Home (Tape 03).
+5. **Optional Crooked Aerial** — build the antenna for a bonus recording.
+6. **Ghost Breaker** — steer the molten paddle, bounce the ghost head, smash 18 haunted blocks, recover the last seal (or use the untimed signal-code alternative).
+7. **The Final Transmission** — uncover the operator's story and route recommendations after collecting three tapes and the last seal.
+8. **The Way Out** — a permanent directory of working routes and direct links home, always available whether or not any games are completed.
+
+### Ghost Breaker controls
+
+- **Desktop:** move the mouse over the board, focus the canvas and use Left/Right arrows or A/D, or move the separate paddle slider.
+- **Touch:** drag on the board, or move the paddle slider underneath.
+- **Start / Pause / Reset:** buttons near the canvas. The game starts only after choosing Start, pauses when the browser tab is hidden, and has three chances per attempt.
+- **Steady mode:** checked automatically for `prefers-reduced-motion`, and available to everyone; it slows the ghost head and widens the paddle.
+- **Untimed alternative:** expand the accessible section and solve a clue using the station's story, with feedback and no time limit.
+- **Audio:** no new sound effects, no autoplay; existing footsteps remain optional and off until enabled.
+
+## File structure
+
+```text
+index.html                      # Home route, same game, HTTP 200
+404.html                        # Full interactive missing-route page, HTTP 404
+forecast/index.html            # Valid route
+tides/index.html               # Valid route
+about/index.html               # Valid route
+contact/index.html             # Valid route
+assets/game.css                # Layout, spotlight and horror artwork styling
+assets/game.js                 # Three main puzzles, URL suggestions and narrative
+assets/ghost-breaker.js        # Original ghost brick-breaker + secret message
+assets/progression.js          # Three tape indicators and restored monitors
+assets/antenna.js              # Optional original aerial mini-game
+assets/atmosphere.js           # Site-wide cursor lantern and optional footsteps
+assets/haunted-consoles.svg    # Original haunted artwork
+assets/the-watcher.svg        # Original silent watcher illustration
+assets/haunt-effects.js       # Silent environmental reveals and scroll accents
+assets/ghost-reactions.js     # Reactive watcher and tape/secret events (NEW)
+assets/favicon.svg             # Station icon
+netlify.toml                   # Netlify static-site configuration
+dev-server.mjs                 # Local server with real HTTP 404 semantics
+tests/smoke.mjs                # GET + HEAD HTTP regression tests
+tests/v14_browser.py           # Reactive ghost, secret phrase, playthrough and layout checks
+tests/breaker_physics.py       # Simulated full physics victory
+```
+
+## Run locally
+
+Requires Node.js 18+ only for the development server, not for Netlify:
+
+```bash
+node dev-server.mjs 4173
+```
+
+Visit `http://localhost:4173/` for the valid homepage or `http://localhost:4173/forcast` for the missing-route game. No npm install or build command is necessary.
+
+Run the automated local checks:
+
+```bash
+node tests/smoke.mjs
+python tests/v14_browser.py   # requires Python Playwright + local Chromium
+python tests/breaker_physics.py
+```
+
+## Deploy to Netlify and test mandatory HTTP 404
+
+1. Extract the project ZIP.
+2. In the existing Netlify site, open **Deploys** and upload the **folder containing** `index.html` and `404.html` (not a parent wrapper folder).
+3. Keep `404.html` at the published root. The included `netlify.toml` intentionally has **no** wildcard `/*` → `/index.html` 200 rewrite.
+4. Check these URLs on the **deployed** site. Replace `YOUR-SITE`:
+
+```bash
+curl -I https://YOUR-SITE.netlify.app/
+curl -I https://YOUR-SITE.netlify.app/forcast
+curl -I https://YOUR-SITE.netlify.app/lost/ghost/station
+curl -I https://YOUR-SITE.netlify.app/forecast/
+```
+
+Expect **200, 404, 404, 200**. Also open the two broken URLs in Chrome/Edge → DevTools → **Network** → **Doc** → reload, and verify the **document's** status is `404` (not `200` or `302`). Run tests in a fresh tab with no navigation history; the **Back to Earth** link must still work.
+
+### Manual acceptance list
+
+- Both invented shallow and nested URLs show the *same* game but return HTTP 404.
+- Assets (including `ghost-breaker.js`) return HTTP 200, no console errors.
+- 320/360px phone widths; mouse, touch and keyboard; no horizontal overflow.
+- Sound off by default, one-footsteps-only toggle, no startling autoplay.
+- `prefers-reduced-motion`; canvas controls and untimed alternative; screen-reader labels and announcements.
+- Missing URL suggestion and always-visible exit links; no-JavaScript directory remains accessible.
+- Clear 18 blocks (or solve the alternate clue) plus all three tape puzzles to unlock the final message. A dial sweep alone still earns no tape.
+- Fail a puzzle twice to see the watcher react; solve a tape and the watcher should briefly vanish. The ghost brick game reveals the full sentence and the untimed alternative reveals the same words.
+
+Browser layout and interaction checks run locally; **live Netlify status, real phone speaker playback, and hands-on screen-reader testing must still be checked after deployment**.
+
+## Short submission story
+
+> When visitors reach a missing web address, they find Station 40.4 FM — a radio station that never stopped listening. Three puzzles recover the tapes of its last storm. As a final guardian, a drifting ghost blocks the operator's last words behind cursed bricks. The visitor must return the ghost head with a molten paddle to release the broadcast, or decode its seal without timed controls. The final transmission reveals why the lighthouse went dark and how the operator kept one route home alive. A working route home is always visible; nobody is trapped by the games.
+
+## Honest AI and asset disclosure (edit to reflect your team)
+
+> ChatGPT assisted with concept brainstorming, implementation of the HTML/CSS/JavaScript games, original canvas artwork, accessibility considerations, automated tests and README drafts. Our team proposed the ghost-head/lava-paddle game and guided the theme and visual changes. Our team supplied a description of a brick-breaker mechanic and this reference URL: `https://404errorpagewithgames.netlify.app/`. We did not copy that site's code or assets. All drawn game assets are original CSS/SVG/Canvas; no downloaded audio is included. [Add any other AI tools or third-party assets actually used.]
+
+All submitted code and designs should be created during the official build window. Keep Git commit history and disclosure truthful. The hackathon's final deadline is **30 November 2026, 17:17 IST**.

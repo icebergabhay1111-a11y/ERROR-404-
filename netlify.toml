@@ -1,0 +1,11 @@
+# Netlify serves /404.html for unknown routes with HTTP 404 automatically.
+# IMPORTANT: Do not add a catch-all rewrite to /index.html with status 200.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
